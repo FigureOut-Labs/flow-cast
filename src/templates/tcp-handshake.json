@@ -1,0 +1,14 @@
+{
+  "id": "tcp-handshake",
+  "title": "TCP Three-Way Handshake",
+  "description": "SYN, SYN-ACK, ACK connection establishment between a client and a server.",
+  "nodes": [
+    { "id": "client", "label": "Client", "kind": "actor" },
+    { "id": "server", "label": "Server", "kind": "service" }
+  ],
+  "steps": [
+    { "from": "client", "to": "server", "label": "SYN (seq=x)", "duration": 500 },
+    { "from": "server", "to": "client", "label": "SYN-ACK (seq=y, ack=x+1)", "duration": 500 },
+    { "from": "client", "to": "server", "label": "ACK (ack=y+1)", "duration": 500 }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "request-cache-db",
+  "title": "Request \u2192 Cache \u2192 Database",
+  "description": "Client request hits an app server, checks Redis, and falls back to the database on a cache miss.",
+  "nodes": [
+    { "id": "client", "label": "Client", "kind": "actor" },
+    { "id": "server", "label": "App Server", "kind": "service" },
+    { "id": "cache", "label": "Redis", "kind": "cache" },
+    { "id": "db", "label": "Database", "kind": "datastore" }
+  ],
+  "steps": [
+    { "from": "client", "to": "server", "label": "GET /resource", "duration": 600 },
+    { "from": "server", "to": "cache", "label": "GET key", "duration": 500 },
+    {
+      "branch": "cache-lookup",
+      "condition": "key exists & TTL valid",
+      "thenLabel": "Cache hit",
+      "elseLabel": "Cache miss",
+      "then": [
+        { "from": "cache", "to": "server", "label": "cached value", "duration": 500 }
+      ],
+      "else": [
+        { "from": "server", "to": "db", "label": "SELECT ...", "duration": 700 },
+        { "from": "db", "to": "server", "label": "row(s)", "duration": 600 },
+        { "from": "server", "to": "cache", "label": "SET key (TTL)", "duration": 400 }
+      ]
+    },
+    { "from": "server", "to": "client", "label": "200 OK", "duration": 500 }
+  ]
+}

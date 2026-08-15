@@ -1,0 +1,22 @@
+{
+  "id": "dns-resolution",
+  "title": "Recursive DNS Resolution",
+  "description": "A resolver walks the referral chain from a root server to the authoritative server to resolve a name.",
+  "nodes": [
+    { "id": "client", "label": "Client", "kind": "actor" },
+    { "id": "resolver", "label": "Recursive Resolver", "kind": "service" },
+    { "id": "root", "label": "Root Server", "kind": "service" },
+    { "id": "tld", "label": "TLD Server", "kind": "service" },
+    { "id": "authoritative", "label": "Authoritative Server", "kind": "service" }
+  ],
+  "steps": [
+    { "from": "client", "to": "resolver", "label": "Query: www.example.com A?", "duration": 500 },
+    { "from": "resolver", "to": "root", "label": "Query: www.example.com A?", "duration": 500 },
+    { "from": "root", "to": "resolver", "label": "Referral: .com TLD servers", "duration": 500 },
+    { "from": "resolver", "to": "tld", "label": "Query: www.example.com A?", "duration": 500 },
+    { "from": "tld", "to": "resolver", "label": "Referral: example.com authoritative NS", "duration": 500 },
+    { "from": "resolver", "to": "authoritative", "label": "Query: www.example.com A?", "duration": 500 },
+    { "from": "authoritative", "to": "resolver", "label": "Answer: A 93.184.216.34", "duration": 500 },
+    { "from": "resolver", "to": "client", "label": "Answer: A 93.184.216.34 (cached for TTL)", "duration": 500 }
+  ]
+}

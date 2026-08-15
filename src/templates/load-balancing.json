@@ -1,0 +1,30 @@
+{
+  "id": "load-balancing",
+  "title": "Load Balancer Health Check & Failover",
+  "description": "A load balancer health-checks a backend and fails over to a second backend when it is unhealthy.",
+  "nodes": [
+    { "id": "client", "label": "Client", "kind": "actor" },
+    { "id": "lb", "label": "Load Balancer", "kind": "service" },
+    { "id": "backend1", "label": "Backend 1", "kind": "service" },
+    { "id": "backend2", "label": "Backend 2", "kind": "service" }
+  ],
+  "steps": [
+    { "from": "client", "to": "lb", "label": "GET /api/resource", "duration": 500 },
+    { "from": "lb", "to": "backend1", "label": "Health check", "duration": 400 },
+    {
+      "branch": "health-check",
+      "condition": "backend1 healthy",
+      "thenLabel": "Healthy backend",
+      "elseLabel": "Failover",
+      "then": [
+        { "from": "lb", "to": "backend1", "label": "Forward request", "duration": 500 },
+        { "from": "backend1", "to": "lb", "label": "200 OK", "duration": 500 }
+      ],
+      "else": [
+        { "from": "lb", "to": "backend2", "label": "Forward request (failover)", "duration": 500 },
+        { "from": "backend2", "to": "lb", "label": "200 OK", "duration": 500 }
+      ]
+    },
+    { "from": "lb", "to": "client", "label": "200 OK", "duration": 500 }
+  ]
+}

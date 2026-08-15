@@ -1,0 +1,18 @@
+{
+  "id": "pub-sub",
+  "title": "Publish / Subscribe Fan-Out",
+  "description": "A publisher sends one message through a broker that delivers it to every subscriber.",
+  "nodes": [
+    { "id": "publisher", "label": "Publisher", "kind": "actor" },
+    { "id": "broker", "label": "Message Broker", "kind": "service" },
+    { "id": "subscriberA", "label": "Subscriber A", "kind": "service" },
+    { "id": "subscriberB", "label": "Subscriber B", "kind": "service" }
+  ],
+  "steps": [
+    { "from": "publisher", "to": "broker", "label": "PUBLISH topic:orders", "duration": 500 },
+    { "from": "broker", "to": "subscriberA", "label": "DELIVER message", "duration": 500 },
+    { "from": "broker", "to": "subscriberB", "label": "DELIVER message", "duration": 500 },
+    { "from": "subscriberA", "to": "broker", "label": "ACK", "duration": 400 },
+    { "from": "subscriberB", "to": "broker", "label": "ACK", "duration": 400 }
+  ]
+}

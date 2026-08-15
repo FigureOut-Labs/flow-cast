@@ -1,8 +1,8 @@
 {
   "name": "flow-cast",
   "owner": {
-    "name": "Samir-kumal",
-    "url": "https://github.com/Samir-kumal"
+    "name": "FigureOut Labs",
+    "url": "https://github.com/FigureOut-Labs"
   },
   "metadata": {
     "description": "Detects your project's stack and scaffolds an animated, educational request/data-flow diagram.",

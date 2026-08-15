@@ -22,7 +22,7 @@ Supported target stacks: Next.js (App Router or Pages Router), React
 ## Claude Code plugin
 
 ```
-/plugin marketplace add Samir-kumal/flow-cast
+/plugin marketplace add FigureOut-Labs/flow-cast
 ```
 
 registers a `flow-cast` skill that runs the same CLI on your behalf and

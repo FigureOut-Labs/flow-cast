@@ -1,0 +1,19 @@
+{
+  "name": "flow-cast",
+  "owner": {
+    "name": "Samir-kumal",
+    "url": "https://github.com/Samir-kumal"
+  },
+  "metadata": {
+    "description": "Detects your project's stack and scaffolds an animated, educational request/data-flow diagram.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "flow-cast",
+      "source": "./plugins/flow-cast",
+      "version": "0.1.0",
+      "keywords": ["diagram", "animation", "teaching", "architecture"]
+    }
+  ]
+}

@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import path from 'node:path';
+import { install } from '../src/installer.js';
+
 function parseArgs(argv) {
   const [command, ...rest] = argv;
   const opts = { command, positional: [], list: false, force: false, template: undefined };
@@ -27,8 +30,15 @@ function main() {
     return;
   }
 
-  console.error('flow-cast: install is not implemented yet');
-  process.exit(1);
+  const targetPath = path.resolve(opts.positional[0] ?? process.cwd());
+  const result = install({ targetPath, templateId: opts.template, list: opts.list, force: opts.force });
+
+  if (result.ok) {
+    console.log(result.message);
+  } else {
+    console.error(result.message);
+  }
+  process.exit(result.exitCode);
 }
 
 main();

@@ -57,6 +57,14 @@ describe('detect', () => {
     expect(result.details.detected).toEqual(['vue']);
   });
 
+  it('reports "unsupported" for a Vue project even when an index.html is also present', () => {
+    writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ dependencies: { vue: '3.0.0' } }));
+    writeFileSync(path.join(dir, 'index.html'), '<!doctype html><html></html>');
+    const result = detect(dir);
+    expect(result.stack).toBe('unsupported');
+    expect(result.details.detected).toEqual(['vue']);
+  });
+
   it('reports "unsupported" for an empty directory with no signal at all', () => {
     const result = detect(dir);
     expect(result.stack).toBe('unsupported');

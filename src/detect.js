@@ -19,6 +19,12 @@ function hasIndexHtml(targetPath) {
   );
 }
 
+const KNOWN_OTHER_FRAMEWORKS = ['vue', 'svelte', '@angular/core', 'solid-js', 'preact', 'lit'];
+
+function hasKnownOtherFramework(deps) {
+  return KNOWN_OTHER_FRAMEWORKS.some((name) => deps[name]);
+}
+
 export function detect(targetPath) {
   const pkg = readPackageJson(targetPath);
   const deps = { ...(pkg?.dependencies ?? {}), ...(pkg?.devDependencies ?? {}) };
@@ -36,7 +42,7 @@ export function detect(targetPath) {
     return { stack: 'react', details: { reactVersion: deps.react } };
   }
 
-  if (hasIndexHtml(targetPath)) {
+  if (!hasKnownOtherFramework(deps) && hasIndexHtml(targetPath)) {
     return { stack: 'html', details: {} };
   }
 

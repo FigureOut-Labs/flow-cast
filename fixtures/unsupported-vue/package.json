@@ -1,0 +1,5 @@
+{
+  "name": "fixture-unsupported-vue",
+  "private": true,
+  "dependencies": { "vue": "3.4.0" }
+}

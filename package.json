@@ -1,0 +1,44 @@
+{
+  "name": "flow-cast",
+  "version": "0.1.0",
+  "description": "Detects your project's stack and scaffolds an animated, educational request/data-flow diagram: cache/database, TCP handshake, DNS resolution, pub/sub, and load balancing.",
+  "type": "module",
+  "bin": {
+    "flow-cast": "./bin/flow-cast.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    ".claude-plugin",
+    "plugins",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "vitest run"
+  },
+  "keywords": [
+    "animation",
+    "diagram",
+    "architecture",
+    "teaching",
+    "react-flow",
+    "gsap",
+    "claude-code",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Samir-kumal/flow-cast.git"
+  },
+  "author": "Samir-kumal",
+  "devDependencies": {
+    "node-html-parser": "^9.0.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}

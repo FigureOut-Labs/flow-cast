@@ -37,7 +37,7 @@
   },
   "author": "Samir-kumal",
   "devDependencies": {
-    "node-html-parser": "^9.0.1",
+    "node-html-parser": "^9.0.23",
     "typescript": "^5.9.3",
     "vitest": "^4.1.10"
   }
